@@ -1,0 +1,47 @@
+TRACKER CINEMA CE 0.1 - prototipo para Polyend Tracker ORIGINAL
+Base exacta: Polyend Tracker Community Edition v1.1.1.
+https://github.com/polyend/tracker-ce/releases/tag/v1.1.1
+
+Esta es una implementación independiente para CE, no un parche de OpenTracker.
+No contiene firmware .ptf ni modifica el bootloader. El código de CE conserva
+sus condiciones de licencia. Módulo experimental, no afiliado a Polyend.
+
+INSTALACIÓN DE CÓDIGO
+1. Conservar la compilación OpenTracker que ya funciona. No mezclar repositorios.
+2. En la carpeta SCRIPTS DE POLYEND TRACKER, abrir MSYS2 UCRT64:
+   git clone --branch v1.1.1 --depth 1 https://github.com/polyend/tracker-ce.git tracker-ce-cinema
+3. Extraer este ZIP en TRACKER_CINEMA_CE_0.1, al lado de tracker-ce-cinema.
+4. Desde SCRIPTS DE POLYEND TRACKER:
+   python -X utf8 TRACKER_CINEMA_CE_0.1/apply_ce.py tracker-ce-cinema
+   El parche comprueba las huellas SHA256 de los seis archivos originales antes
+   de cambiarlos, guarda una copia de seguridad y añade el módulo. Si hay
+   discrepancias, no aplica los cambios.
+5. cd tracker-ce-cinema
+   make -j4 original BUILD_TAG=cinema1
+   CE recomienda el ARM GNU Toolchain 10.3-2021.10. Comprobar la versión de
+   arm-none-eabi-gcc antes de construir.
+6. Confirmar el resultado, el mapa de memoria y el .ptf beta antes de instalar.
+   Se espera build/PolyendTracker_CE_1.1.1b.ptf. No sobreescribir la CE estable.
+   Descargar una copia oficial del firmware y del contenido SD /System en
+   https://github.com/polyend/tracker-ce/releases/tag/v1.1.1
+   Respaldar toda la SD; CE 1.1.1 requiere contenido /System actualizado.
+
+USO PREVISTO
+File > F8 File Manager > navegar a la carpeta deseada > seleccionar archivo
+.TCV > F3 Cinema (antes View). La reproducción se abre en el visor ya existente.
+F2 pausa/play, F3 stop, F4/F5 -5/+5 segundos, rueda busca, F8 vuelve al gestor.
+No se modifica el módulo de juegos ni las funciones de edición de música.
+El vídeo no se abre con el secuenciador reproduciendo o grabando.
+El formato es TCV1 (RGB332 320x180, hasta 15 fps), mostrado a 640x360.
+Mismo archivo TEST.tcv que funcionó en el prototipo OpenTracker.
+El conversor usa Python + FFmpeg en PATH:
+  python convert.py "video.mp4" "SD/Cinema/MI_VIDEO.tcv" --fps 10 --seconds 10
+Sin MP4 directo, sin audio y sin grabación de audio de vídeo todavía.
+Sólo habilitado en el modelo Original; Plus/Mini fuera de alcance.
+
+VALIDACIÓN
+Se comprobó la aplicación del parche contra los archivos originales exactos
+de CE v1.1.1, y las pruebas C++ nativas del analizador TCV1 (clip incluido,
+cabeceras inválidas, longitud y FPS). No se ha compilado ni enlazado el firmware
+ARM, ni comprobado la visualización y el rendimiento en el dispositivo.
+El firmware CE original y el personalizado deben verificarse antes de flashear.

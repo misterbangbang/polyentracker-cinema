@@ -1,0 +1,6 @@
+{
+  "core/interface/infoViewer/CinemaViewer.inc": "59cd8b9d4e20704c2a1fe9354e523acd29b7268d6ac1d1b1391d999b3dd65353",
+  "core/interface/infoViewer/infoViewer.h": "bf3abd992ede5bb7e1431bf3456b43fce53a5d4d35f9c324e8e5141eb70def3f",
+  "core/interface/infoViewer/fInfoViewer.cpp": "453bed13c5cc375f3aab7e08fa8becf7d480a920e8dc33eb4063a042f4920f30",
+  "core/libs/Audio/play_sd_wav.h": "ea0852f5fdf0473cde26d7d2c54274189d95afcf4c410cb3a201243df25d582e"
+}

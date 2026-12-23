@@ -1,0 +1,63 @@
+TRACKER CINEMA CE 0.5 — AVI/MJPEG EXPERIMENTAL
+Polyend Tracker Original, Tracker CE v1.1.1.
+Sólo aplicar sobre la versión Cinema 0.4 que ya funciona con vídeo y audio.
+No es un firmware precompilado. Conserva el reproductor TCV y sus WAV asociados.
+
+1. Extraer el ZIP completo en una carpeta nueva en el escritorio llamada CINEMA05.
+   Deben quedar apply_avi.py, avi_sha256.json, src, SD y tests juntos.
+2. En MSYS2 UCRT64:
+   cd /c/Users/zumil/TrackerCECinema
+   python -X utf8 /c/Users/zumil/Desktop/CINEMA05/apply_avi.py .
+   Debe decir Cinema CE 0.5 AVI source applied. Guarda automáticamente las
+   fuentes sustituidas y el PTF anterior. Si dice STOPPED no compilar.
+3. make clean
+   make -j4 original BUILD_TAG=cinema5 TOOLCHAIN=/c/Users/zumil/Desktop/COMPILADOR/gcc-arm-none-eabi-10.3-2021.10/bin/arm-none-eabi-
+   Revisar errores y memoria antes de copiar o instalar.
+4. Si la SD sigue siendo G:, copiar desde UCRT64:
+   cp -v /c/Users/zumil/TrackerCECinema/build/PolyendTracker_CE_1.1.1b.ptf /g/Firmware/PolyendTrackerCEd111.ptf
+   cp -v /c/Users/zumil/Desktop/CINEMA05/SD/Cinema/AVI05.avi /g/Cinema/
+   ls -lh /g/Firmware/PolyendTrackerCEd111.ptf /g/Cinema/AVI05.avi
+   Mantener PolyendTrackerCEc111.ptf (0.4) y los demás firmwares intactos.
+5. Expulsar la SD de Windows correctamente; guardar el proyecto y actualizar
+   desde Config > Firmware con CE d111 (Cinema 0.5), nunca c111 (Cinema 0.4).
+   No desconectar la alimentación durante el proceso.
+6. File > Cinema > AVI05.avi > Open. El título indica Cinema 0.5.
+   Debería aparecer el primer fotograma y PCM OK, pausado.
+   Play: animación de 8 segundos a 15 FPS, con barra blanca y tono simultáneos
+   al comienzo de cada segundo. No necesita WAV separado. Vol controla audio.
+   Probar Pause, Stop, Restart, Movies. Empezar con volumen físico bajo.
+   Probar también SYNC04.tcv para detectar regresiones.
+7. Si algo falla, conservar la SD tal cual, volver a instalar CEc111 (0.4) y
+   comunicar mensaje de pantalla. No borrar proyectos ni System.
+
+Alcance de esta primera prueba:
+- AVI RIFF clásico, un flujo MJPEG baseline RGB565 decodificado por FT812,
+  fuente 320x180, 1..15 FPS enteros, fotogramas <= 60000 bytes.
+- Audio PCM mono 44100 Hz 16 bits, en el AVI; no MP3, AAC, H.264 ni otros AVI.
+- Archivos < 2 GiB; no AVI OpenDML ni películas completas validadas.
+- El audio del AVI se lee por el motor de preescucha existente. Se conservan
+  los controles de la 0.4, pero ir a un punto lejano puede tardar: la búsqueda
+  es secuencial; Sample sigue disponible para TCV+WAV, no para AVI aún.
+- La ruta de decodificación usa CMD_MEDIAFIFO + CMD_LOADIMAGE, con dos
+  superficies RGB565 y recuperación del coprocesador si falla. No usa
+  el audio del FT812; se mantiene la salida habitual del Tracker.
+- Se limita el tamaño de frame y se comprueba su cabecera baseline. Esta
+  etapa no pretende compatibilidad con archivos dañados o arbitrarios.
+
+Verificaciones realizadas en este entorno:
+- El AVI sintético fue codificado por FFmpeg y tiene 120 fotogramas/15 FPS,
+  con 705600 bytes de PCM mono. Todos los frames pasan la validación JPEG.
+- Demultiplexado PCM idéntico byte por byte al de FFmpeg. Búsqueda de audio
+  y de vídeo comprobadas, rechazo de RIFF inválido.
+- Compilación de sintaxis C++ de DisplayDriverImpl con el header FT812
+  de CE 1.1.1; prueba de reloj de la 0.4 y aplicación/reaplicación del parche.
+- No se ha compilado/enlazado el firmware para ARM en este entorno y no
+  se ha probado en hardware. No está certificada la fluidez ni la sincronía.
+
+Referencias:
+https://github.com/polyend/tracker-ce/tree/v1.1.1
+https://github.com/FT81xMania/GD23ZU
+https://github.com/jamesbowman/gd2-lib
+https://brtchip.com/wp-content/uploads/2025/02/BRT_AN_088_FT81x_BT88x-Programming-Guide.pdf
+Las modificaciones son originales sobre las fuentes CE 0.4, no se ha
+incorporado código externo de Gameduino/FT81xMania. Licencia CE adjunta.

@@ -1,0 +1,10 @@
+{
+  "core/interface/infoViewer/infoViewer.h": "04c457285bffcb6d9fdf2ba7a86d62c422b871b6d444645a36b85a03e92f511b",
+  "core/interface/infoViewer/CinemaViewer.inc": "3942971e10c81d1d158f8014fda2571a396e88f5a24faa7917b6aa0aa0e5c707",
+  "core/libs/NewDisplay/img.cpp": "265978e31d0506092a04eb93a096bef292d2e5db6fa0c6af026580431ec0537f",
+  "core/source/SdStream.cpp": "ee97c03f6bb6c2294f3db17de54edfc4d22188833b83f1e6d6e7a141ed15a42d",
+  "core/source/SdStream.h": "fc9f6ac43b30f71c912698e7fc9cdd7717ad6260da22e09c8205d2aa895402bf",
+  "core/include/DisplayDriver.h": "0903d1c271d892ab7b93b307d8edf9e352b7887744e62505248807b396612882",
+  "platforms/mk66/source/DisplayDriverImpl.cpp": "d4e6a8d244634d87ceb45a99e5e3e49c5a9a6525a44a5b84256647579f77835b",
+  "platforms/mk66/source/DisplayDriverImpl.h": "d67d3fe08dba1280fa8626aeb6de7ee17179f1961ca86ce8880226410977d8a3"
+}

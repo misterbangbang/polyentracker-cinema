@@ -1,0 +1,36 @@
+TRACKER CINEMA CE 0.2 — AUDIO Y SAMPLE (experimento sobre CE 0.1)
+Polyend Tracker Original / Community Edition 1.1.1.
+Sólo actualizar una copia de nuestra versión CE 0.1 ya compilada y funcional.
+Este parche no es un firmware y no afecta al OpenTracker anterior.
+
+1. Extraer el ZIP en el escritorio, carpeta TRACKER_CINEMA_CE_0.2.
+2. En MSYS2, dentro de /c/Users/zumil/TrackerCECinema:
+   python -X utf8 /c/Users/zumil/Desktop/TRACKER_CINEMA_CE_0.2/apply_audio.py .
+   Comprueba los cuatro archivos exactos de la versión anterior; guarda sus
+   fuentes y el firmware funcional en una carpeta TRACKER_CINEMA_CE_0.1_BACKUP_...
+3. make clean
+   make -j4 original BUILD_TAG=cinema2 TOOLCHAIN=/c/Users/zumil/Desktop/COMPILADOR/gcc-arm-none-eabi-10.3-2021.10/bin/arm-none-eabi-
+   Revisar errores y memoria antes de flashear. El .ptf se llama como antes,
+   pero el identificador de compilación será cinema2. Conservar el .ptf previo.
+4. Copiar AUDIO_TEST.tcv y AUDIO_TEST.wav (SD/Cinema) juntos a G:/Cinema.
+   File > File Manager > seleccionar AUDIO_TEST.tcv > F3 Cinema.
+   Deben escucharse seis pulsos de prueba. Regular volumen de preescucha CE
+   si fuera necesario. Mantener el volumen físico bajo al probar.
+5. F2 pausa/play, F3 stop, F4/F5 -5/+5 s, rueda buscar, F8 Back.
+   F6 Sample pausa el vídeo y guarda hasta 5 segundos a partir del fotograma
+   mostrado en /Samples/Cinema/CIN_XXXXX_YY.wav. Nunca sobrescribe archivos.
+   No es grabación continua en directo. Carga ese WAV como sample normalmente.
+   Espere a "Sample saved" antes de retirar la SD o salir.
+6. Convertir vídeos propios:
+   python convert_av.py "pelicula.mp4" "SD/Cinema/PELICULA.tcv" --fps 15
+   Requiere FFmpeg. Copiar ambos archivos .tcv y .wav al mismo directorio.
+   El WAV es PCM mono 44.1 kHz 16 bits, longitud exacta a la duración del TCV.
+   Un TCV sin WAV sigue funcionando en silencio.
+   El reloj usa la posición de bytes del reproductor de audio CE y salta
+   fotogramas si se retrasa. El seek utiliza la resolución de 16 bits de CE.
+
+Pruebas hechas: aplicación del parche en copia de fuentes CE 0.1; respaldo
+de prueba; comprobación C++ nativa de cabecera WAV, duración, reloj y
+cabecera de sample; conversión FFmpeg de vídeo/audio sintéticos.
+No se ha compilado/enlazado con ARM ni probado el audio/sampling en el Tracker.
+No se promete sincronía perfecta, PCM estéreo ni captura REC continua.

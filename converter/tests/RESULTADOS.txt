@@ -1,0 +1,6 @@
+Pruebas realizadas con FFmpeg en Linux:
+- MP4 vertical H.264/AAC -> AVI 320x180, 15 FPS, PCM 44100 mono: PASS.
+- MP4 horizontal sin audio -> AVI 320x180, 10 FPS: PASS.
+- Límite de tamaño artificial reducido para forzar división -> 4 AVI: PASS.
+- Todos los AVI se validaron con el parser C++ CinemaAvi.h del firmware 0.5.
+- GUI Windows y película larga en Tracker: pendientes de prueba física.

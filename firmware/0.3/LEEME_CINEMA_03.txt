@@ -1,0 +1,28 @@
+TRACKER CINEMA CE 0.3 — EXPLORADOR PROPIO + CONTROLES
+Polyend Tracker Original / Community Edition 1.1.1
+Parche de código para nuestra CE 0.2 existente. No es un firmware precompilado.
+1. Extraer todos los archivos del ZIP juntos en Escritorio/SCRIPTS DE POLYEND TRACKER.
+2. En MSYS2 UCRT64:
+   cd /c/Users/zumil/TrackerCECinema
+   python -X utf8 "/c/Users/zumil/Desktop/SCRIPTS DE POLYEND TRACKER/apply_fix.py" .
+   Debe decir Cinema CE 0.3 source applied. Guarda copia de fuentes y firmware 0.2.
+3. make clean
+   make -j4 original BUILD_TAG=cinema3 TOOLCHAIN=/c/Users/zumil/Desktop/COMPILADOR/gcc-arm-none-eabi-10.3-2021.10/bin/arm-none-eabi-
+   Revisar la compilación antes de instalar. No sustituir el firmware anterior.
+4. Si compila correctamente, copiar el PTF generado a la carpeta Firmware de la SD
+   con nombre distinto al de otros firmwares. No modificar System ni proyectos.
+5. Entrada: botón físico File, F7 Cinema. F8 File Manager sigue igual.
+   Empieza en /Cinema si existe. Rueda/flechas arriba y abajo para elegir.
+   F1 SD root, F2 Open, F3 Up, F4/F5 anterior/siguiente, F7 Refresh, F8 Exit.
+   Sólo se muestran carpetas y TCV; los WAV asociados no se seleccionan por separado.
+6. Reproducción: F1 Restart, F2 Play/Pause, F3 Stop, F4/F5 +/- 5 s,
+   F6 Sample (si WAV válido), F8 Movies (vuelve a lista, no al gestor de archivos).
+   AUDIO ON = stream CE iniciado; AUDIO ERR = no pudo empezar o se interrumpió;
+   NO WAV = no se detectó archivo acompañante; WAV OK = archivo compatible.
+   El vídeo no se bloquea por fallo de audio. El reloj de vídeo no está ligado al
+   de audio en este experimento: puede haber deriva en películas largas.
+   Ajustar la preescucha CE y comprobar el audio en hardware.
+   Los dos archivos AUDIO_TEST.tcv y AUDIO_TEST.wav ya copiados a la SD se reutilizan.
+   No es necesario reinstalar System ni reformatear.
+Pruebas: aplicación sobre copia de CE 0.2, validación de cambios y copia de seguridad,
+rechazo de reaplicación; no hay compilación ARM ni prueba del Tracker en este entorno.

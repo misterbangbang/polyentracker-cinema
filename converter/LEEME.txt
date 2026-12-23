@@ -1,0 +1,40 @@
+TRACKER CINEMA CONVERTER 1.0 — Windows
+Compatible con Cinema Tracker 0.5 (CEd111).
+
+1. Descomprime el ZIP en una carpeta del escritorio.
+2. Doble clic en ABRIR_CONVERSOR.cmd.
+3. Selecciona tu película, y la carpeta Cinema en la SD (por ejemplo G:\Cinema).
+4. FFmpeg: detecta instalaciones existentes. Si no lo encuentra, puedes
+   ejecutar INSTALAR_FFMPEG.cmd y confirmar la instalacion opcional con WinGet,
+   o pulsar
+   Obtener FFmpeg; descarga una compilación completa de FFmpeg para Windows
+   desde los enlaces oficiales, descomprime y selecciona ffmpeg.exe en bin.
+   Debe estar acompañado por ffprobe.exe. El programa no descarga nada solo.
+5. Elige Fluida 15 FPS (recomendado) y Prueba 60 s o Película completa.
+6. Pulsa Convertir y copiar. Espera al mensaje de finalización.
+7. Expulsa la SD de Windows correctamente. En Tracker, File > Cinema,
+   navega a los AVI y pulsa Open, después Play.
+
+Requisitos: Windows con Python 3.8+ y Tkinter (incluido en el instalador normal
+de Python), FFmpeg y ffprobe. No se incluye un ejecutable de FFmpeg ni Python.
+Una vez instalados, el conversor funciona sin internet.
+El vídeo conserva el encuadre y no añade marcas de agua ni números.
+Perfil exacto: AVI MJPEG baseline, 320x180, 15 o 10 fps, PCM 16 bits mono
+44100 Hz. Si no hay audio, se genera vídeo mudo.
+Mantiene el aspecto original con bandas negras cuando corresponde.
+
+Límite: los AVI clásicos del Tracker no admiten OpenDML. Por seguridad, el
+conversor intenta un único AVI inferior a 900 MB. Si se acerca a ese límite,
+lo vuelve a convertir automáticamente en partes de 10 minutos. Cinema 0.5
+aún no enlaza las partes automáticamente; se seleccionan una a una.
+Se necesita espacio temporal libre en el disco del ordenador y suficiente
+espacio en la SD. Los archivos se verifican antes de copiarse.
+No sobrescribe películas previas ni modifica el firmware.
+Subtítulos incrustados en la imagen original se conservan; pistas de
+subtítulos separadas no se incluyen. Se usa la primera pista de audio.
+
+Pruebas: conversión y validación de archivos sintéticos con y sin audio,
+verificación RIFF/JPEG/PCM conforme al parser C++ real del firmware 0.5.
+División automática comprobada con un límite reducido para la prueba.
+La interfaz requiere una sesión gráfica de Windows; la prueba en hardware
+de películas largas queda pendiente.

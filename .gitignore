@@ -1,0 +1,8 @@
+build/
+__pycache__/
+*.pyc
+*.ptf
+*.avi
+*.tcv
+*.wav
+TRACKER_CINEMA_CE_*_BACKUP_*/

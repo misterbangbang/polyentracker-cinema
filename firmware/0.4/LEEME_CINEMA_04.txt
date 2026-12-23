@@ -1,0 +1,29 @@
+TRACKER CINEMA CE 0.4 — Play audiovisual / Polyend Tracker Original CE 1.1.1
+Requiere Cinema CE 0.3 compilada. No altera juegos, File Manager ni secuenciador.
+1. Extraer todos los archivos del ZIP juntos en Escritorio/SCRIPTS DE POLYEND TRACKER.
+2. En MSYS2 UCRT64:
+   cd /c/Users/zumil/TrackerCECinema
+   python -X utf8 "/c/Users/zumil/Desktop/SCRIPTS DE POLYEND TRACKER/apply_sync.py" .
+   Verificar mensaje Cinema CE 0.4 sync source applied.
+3. make clean
+   make -j4 original BUILD_TAG=cinema4 TOOLCHAIN=/c/Users/zumil/Desktop/COMPILADOR/gcc-arm-none-eabi-10.3-2021.10/bin/arm-none-eabi-
+4. Revisar salida antes de instalar. Copiar PTF a G:/Firmware/PolyendTrackerCEc111.ptf.
+   Conservar los firmwares anteriores. No modificar System ni proyectos.
+5. Copiar SD/Cinema/SYNC04.tcv y SYNC04.wav a G:/Cinema juntos.
+   Película de prueba sintética de 6 segundos con tonos. No son dos películas.
+6. File > F7 Cinema > SYNC04.tcv > F2 Open. Abre en pausa.
+   F2 Play o botón físico Play para reproducir imagen y audio a la vez.
+   F1 Restart; F2 pausa/play; F3 Stop; F4/F5 -/+5 segundos; F8 Movies.
+   F7 Vol: pulsar, girar rueda para nivel de preescucha, pulsar de nuevo para
+   volver a buscar. Mantener el volumen físico bajo al inicio.
+   Se usa volumen de preescucha de CE; si está a cero, Cinema parte de 40/100
+   y restaura el valor previo al detener el audio. No se guarda otro ajuste.
+7. Indicadores: WAV OK = archivo compatible; AUDIO ON = corriente iniciada;
+   NO WAV = no se encontró compañero; WAV FORMAT = no es PCM 16bit 44.1kHz mono/estéreo;
+   WAV OPEN ERR = no se pudo abrir; AUDIO ERR/STOP = fallo de inicio/stream.
+   El audio guía la posición de la imagen; puede saltar fotogramas si la tarjeta
+   no da abasto. Si falla el audio, el vídeo continúa en silencio.
+   Sample, en esta etapa, sólo con WAV mono canónico de duración exacta.
+8. Pruebas hechas: aplicación sobre copia de las fuentes 0.3; backup y rechazo
+   de reaplicación; test C++ de reloj/posición y comprobación del par TCV/WAV.
+   No compilado para ARM ni probado en hardware en este entorno.

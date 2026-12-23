@@ -1,0 +1,8 @@
+{
+  "version.mk": "d9ae8fb8085a9f6044dc9a29c10229b3852996e9ee3b6399b5ef89c574950c86",
+  "core/interface/infoViewer/infoViewer.h": "cc1f1842d4e129329c7927d26673fc4a07e68220629c4d42e55ddf10b6802095",
+  "core/interface/infoViewer/fInfoViewer.cpp": "d8a72c968afe028fc845ac5d33f26af7f58d52250915304148cf1c4b73d9a82a",
+  "core/interface/fileManager/FileManagerModule.cpp": "d93e172a906d117d6babdde578858a676181e28168e62ee6b698100ba75de903",
+  "core/libs/NewDisplay/displayStructs.h": "20d45b338ff7771ebbdd0bc57c7d66bb194411c5bdcdcaf5d8300b3010227c70",
+  "core/libs/NewDisplay/img.cpp": "38a4a496deb966f8da2381ddc11ed7507265767da06cb7e16d11bd45e2382251"
+}
