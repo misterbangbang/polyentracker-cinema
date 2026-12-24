@@ -1,30 +1,50 @@
-# Polyend Tracker Cinema — CE 0.5 estable / 0.6 experimental
+# Polyend Tracker Cinema 0.6
 
-Proyecto independiente para **Polyend Tracker Original (MK66)**, basado en [Tracker Community Edition v1.1.1](https://github.com/polyend/tracker-ce/tree/v1.1.1). Reproductor de vídeo y audio en el propio Tracker, sin necesidad de ordenador durante la reproducción.
+**Video player and audio capture for Polyend Tracker Original (MK66)**  
+Independent community project based on [Tracker Community Edition v1.1.1](https://github.com/polyend/tracker-ce/tree/v1.1.1). Free of charge; source code and incremental patches included.
 
-**Estado:** Cinema 0.5 compilada en Windows y probada con éxito en el hardware por el propietario; prueba AVI sintética y conversión/reproducción de un vídeo real confirmadas. Se conserva 0.4 como punto de recuperación. Proyecto experimental: no probado en Plus/Mini ni certificada la reproducción de largometrajes completos.
+## Download / Descargar
 
-## Cinema 0.6 — captura de audio AVI (candidato a prueba)
+Go to [Releases](https://github.com/misterbangbang/polyentracker-cinema/releases) for the ready-to-install firmware and Windows converter.
 
-[Parche 0.6 e instrucciones](firmware/0.6/LEEME_CINEMA_06.txt). Añade REC / End REC en AVI con PCM, captura por intervalo mientras se reproduce y exportación WAV incremental a /Samples/Cinema. Sin límite fijo de 5 s. Conserva la función Sample de TCV + WAV. La extracción PCM, cabeceras WAV y aplicación del parche se verificaron en pruebas nativas; **pendiente compilación ARM y prueba física**. La 0.5 sigue siendo la recuperación probada. No cambiar de módulo ni apagar durante el guardado.
+| File / Archivo | Purpose / Uso |
+|---|---|
+| `PolyendTrackerCEe111.ptf` | Ready-to-install Cinema 0.6 firmware for Tracker Original only. |
+| `Tracker_Cinema_Converter_Windows.zip` | Windows video converter, including launch script and instructions. |
+| Source code | Full patch history and build instructions in this repository. |
 
-## Vídeo en el Tracker (0.5)
+**Status / Estado:** Cinema 0.6 was compiled and tested on the owner's physical Tracker Original. Video playback, REC/End REC and saving WAV to SD worked in that test. Not tested on Tracker+ or Mini; full-length movie reliability and performance with different SD cards have not been independently certified.
 
-- File → Cinema → seleccionar el AVI → Open → Play (imagen y sonido).
-- AVI clásico RIFF, MJPEG baseline 320 × 180, hasta 15 FPS enteros, fotogramas de hasta 60000 bytes; PCM mono 44,1 kHz, 16 bits.
-- Los controles de Cinema permiten pausa, parada, reinicio, volumen y navegación; búsquedas lejanas pueden tardar.
-- Conserva el soporte TCV + WAV de la versión 0.4. La captura Sample de esa modalidad no se extiende aún a AVI.
-- No reproduce MP4/H.264/AAC directamente. No todos los AVI son compatibles.
+## Install (no compilation required)
 
-## Conversor para Windows
+1. Back up the SD card and save your current project. Keep a known-good recovery firmware on the card.
+2. Ensure you have the matching CE v1.1.1 SD card `/System` content from the [official Community Edition release](https://github.com/polyend/tracker-ce/releases/tag/v1.1.1). This content is not bundled here.
+3. Copy `PolyendTrackerCEe111.ptf` to the SD card's `/Firmware/` directory.
+4. Insert the SD card, then open **Config → Firmware → Firmware update**. Select the new PTF and confirm. Do not disconnect power while updating.
+5. Open **File → Cinema → select AVI → Open → Play**. The Cinema screen should show version 0.6.
 
-Abrir [converter/ABRIR_CONVERSOR.cmd](converter/ABRIR_CONVERSOR.cmd). Requiere Python 3 con Tkinter, FFmpeg y ffprobe (instalación opcional mediante INSTALAR_FFMPEG.cmd). Seleccionar vídeo, carpeta Cinema de la tarjeta y calidad; recomendamos 15 FPS y prueba de 60 s inicialmente. Convierte MP4 y demás entradas compatibles con FFmpeg a AVI adecuado. No añade marcas de agua ni números. Funciona sin internet tras instalar dependencias.
+To capture audio, press **REC**, the sixth soft key, during AVI playback. Press **End REC** to finish. The movie continues while the interval is marked and while WAV export proceeds. Wait for **WAV saved** before changing modules, removing the card or powering off. Files are saved in `/Samples/Cinema/` as 44.1 kHz, 16-bit mono PCM WAV. The source audio is extracted directly, so preview volume does not affect the sample. The original 5-second Sample mode for TCV + WAV remains available.
 
-Si se acerca al límite de 900 MB, el conversor divide en segmentos de 10 minutos; la selección de cada segmento es manual por ahora. No modifica el firmware ni sobrescribe películas previas.
+## Install the Windows converter
+
+Extract the converter ZIP, double-click `ABRIR_CONVERSOR.cmd` and select a video and the SD card's `Cinema` folder. Python 3.8+ with Tkinter, FFmpeg and ffprobe are required for conversion; `INSTALAR_FFMPEG.cmd` offers optional WinGet installation. No computer is needed during playback. Internet is not needed after dependencies are installed.
+
+Recommended: 15 FPS and a 60-second test. Compatible files: classic RIFF AVI, baseline MJPEG 320 × 180, 10 or 15 FPS (converter profiles), frame size ≤ 60,000 bytes, mono 44.1 kHz 16-bit PCM. MP4/H.264/AAC and standalone MP3/WAV are not directly played in Cinema 0.6. Longer videos near 900 MB are split into ten-minute parts; selecting parts is manual. Use only material you are entitled to use.
+
+## Instalación en español
+
+1. Guarda tus proyectos y haz copia de seguridad de la tarjeta. Conserva un PTF de recuperación conocido.
+2. Comprueba que tienes el contenido `/System` de [CE v1.1.1](https://github.com/polyend/tracker-ce/releases/tag/v1.1.1), no incluido en este repositorio.
+3. Copia `PolyendTrackerCEe111.ptf` en la carpeta `Firmware` de la SD. En el Tracker: **Config → Firmware → Firmware update** y selecciona el nuevo archivo. No apagues durante la actualización.
+4. En Windows, descomprime el ZIP del conversor y abre `ABRIR_CONVERSOR.cmd`. Requiere Python, FFmpeg y ffprobe. Elige el vídeo y la carpeta `Cinema` de la tarjeta. Recomendado: 15 FPS y prueba de 60 s.
+5. En el Tracker: **File → Cinema → selecciona AVI → Open → Play**.
+6. Durante la película pulsa **REC** (sexta tecla de pantalla); pulsa **End REC** al terminar. Espera **WAV saved**. Tus muestras estarán en `Samples/Cinema/`, en WAV mono 44,1 kHz, 16 bits. No cambies de módulo mientras guarda.
+
+La prueba física de la captura fue satisfactoria. Esta es una modificación independiente, no un producto oficial Polyend; úsala bajo tu responsabilidad. No instalar en Plus/Mini.
 
 ## Fuentes y compilación
 
-Los parches son incrementales; usar exactamente CE v1.1.1, no OpenTracker ni otra revisión. Las huellas de fuente se comprueban antes de aplicar y se crean copias de seguridad. Las versiones 0.2–0.5 esperan la compilación anterior; **compilar cada etapa antes de aplicar la siguiente**.
+Los parches son incrementales; usar exactamente CE v1.1.1, no OpenTracker ni otra revisión. Las huellas de fuente se comprueban antes de aplicar y se crean copias de seguridad. Las versiones 0.2–0.6 esperan la compilación anterior; **compilar cada etapa antes de aplicar la siguiente**.
 
 Desde MSYS2 UCRT64, con repositorio Cinema y CE en carpetas separadas, ejecutar:
 
@@ -49,21 +69,23 @@ python -X utf8 ../polyentracker-cinema/firmware/0.6/apply_capture.py .
 make clean && make -j4 original BUILD_TAG=cinema6 TOOLCHAIN="$ARM_PREFIX"
 ```
 
-Detenerse ante cualquier error. Revisar la memoria y salida de compilación. Salida: build/PolyendTracker_CE_1.1.1b.ptf. En la SD, la versión 0.4 se llamó PolyendTrackerCEc111.ptf y la 0.5 PolyendTrackerCEd111.ptf. Guardar proyectos, respaldar la SD, mantener el firmware oficial de recuperación y conservar ambos PTF separados; no desconectar alimentación al actualizar. CE requiere su contenido /System correspondiente. No se incluye aquí el PTF compilado en el PC del propietario.
+Detenerse ante cualquier error. Revisar la memoria y salida de compilación. Salida: build/PolyendTracker_CE_1.1.1b.ptf. En la SD, la versión 0.4 se llamó PolyendTrackerCEc111.ptf y la 0.5 PolyendTrackerCEd111.ptf. Guardar proyectos, respaldar la SD, mantener el firmware oficial de recuperación y conservar ambos PTF separados; no desconectar alimentación al actualizar. CE requiere su contenido /System correspondiente. El PTF verificado de Cinema 0.6 se distribuye en Releases.
 
-## Historial
 
-| Versión | Cambio |
+
+## Historial / Changelog
+
+| Version | Change |
 |---|---|
-| 0.1 | Vídeo TCV |
-| 0.2 | Audio WAV y captura de muestra |
-| 0.3 | Explorador Cinema |
-| 0.4 | Play audiovisual y sincronización — respaldo funcional |
-| 0.5 | AVI/MJPEG con PCM integrado — prueba real confirmada |
-| 0.6 | REC/End REC para AVI y exportación WAV — candidato pendiente de prueba física |
+| 0.1 | TCV video |
+| 0.2 | WAV audio and sample capture |
+| 0.3 | Cinema browser |
+| 0.4 | Synced audio/video playback |
+| 0.5 | AVI/MJPEG with integrated PCM, hardware tested |
+| 0.6 | AVI REC/End REC and WAV export, hardware tested by owner |
 
-Documentación técnica original en cada carpeta de firmware; sus notas de validación reflejan el estado al crear cada parche, antes de las pruebas posteriores en hardware. Los clips sintéticos originales se conservaron en los ZIP de entrega; no forman parte del repositorio de fuentes.
+The historical patch notes preserve their original validation state. See the [0.6 technical notes](firmware/0.6/LEEME_CINEMA_06.txt) for developer instructions.
 
-## Licencia y créditos
+## License and credits / Licencia y créditos
 
-No es un producto oficial Polyend. Se conserva la [licencia Polyend Tracker CE](LICENSE-Polyend-CE.txt) y sus restricciones, incluidas las relativas a clones comerciales integrales y plugins propietarios. Agradecimientos a Polyend y a la comunidad CE por las fuentes.
+Not an official Polyend product. Distributed free of charge under the [Polyend Tracker CE license](LICENSE-Polyend-CE.txt), including its restrictions on full commercial clones and paid firmware distribution. See the [upstream third-party notices](https://github.com/polyend/tracker-ce/blob/v1.1.1/NOTICE.md). Proprietary factory synth plugins and the official SD System content are not distributed as separate assets here. Thanks to Polyend and the Community Edition contributors.
