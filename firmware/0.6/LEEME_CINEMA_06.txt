@@ -1,0 +1,55 @@
+TRACKER CINEMA CE 0.6 — REC AVI / WAV (candidato a prueba)
+Polyend Tracker Original MK66 — CE v1.1.1 + Cinema 0.5 exacta.
+
+No instalar sobre firmware oficial ni sobre versiones anteriores a Cinema 0.5.
+No se incluye PTF precompilado. Conserva el PTF 0.5 de la SD y una copia de
+la SD/proyectos. El parche verifica las fuentes y respalda el PTF anterior.
+
+INSTALACIÓN (mismo entorno MSYS2 UCRT64 que Cinema 0.5):
+1. Descomprimir en Escritorio, carpeta CINEMA06.
+2. En MSYS2 UCRT64:
+   cd /c/Users/zumil/TrackerCECinema
+   python -X utf8 /c/Users/zumil/Desktop/CINEMA06/apply_capture.py .
+   Debe decir Cinema CE 0.6 capture source applied. Si dice STOPPED, no seguir.
+3. make clean
+   make -j4 original BUILD_TAG=cinema6 TOOLCHAIN=/c/Users/zumil/Desktop/COMPILADOR/gcc-arm-none-eabi-10.3-2021.10/bin/arm-none-eabi-
+   Si hay errores, detenerse; no instalar. Revisar uso de memoria.
+4. Si la SD sigue siendo G:, copiar SOLO después de compilar sin errores:
+   cp -v build/PolyendTracker_CE_1.1.1b.ptf /g/Firmware/PolyendTrackerCEe111.ptf
+   ls -lh /g/Firmware/PolyendTrackerCEe111.ptf
+   Si las rutas cambiaron, ajustar los comandos. No borrar CEd111 (0.5).
+5. Expulsar la SD correctamente. En Tracker, guardar el proyecto y actualizar
+   desde Config > Firmware con CEe111. No desconectar alimentación.
+
+USO:
+- File > Cinema > AVI compatible del conversor > Open > Play.
+- Durante la reproducción con audio activo, pulsa REC (sexta tecla de pantalla).
+- Pulsa End REC cuando quieras terminar; la película sigue reproduciéndose.
+- Espera a WAV saved; muestra en /Samples/Cinema/REC_XXXXXXXX_XX.wav.
+- Cada pulsación REC/End REC delimita un nuevo WAV PCM mono 44,1 kHz 16 bits.
+- No hay límite fijo de 5 s; el límite es el tramo disponible del AVI y espacio SD.
+- Se extrae el PCM original entre las posiciones de reproducción, no la mezcla
+  de salida, así que el volumen de escucha no altera el archivo.
+- Pausa/Stop finalizan la captura; seek/restart/movies primero la finalizan;
+  espera el guardado y pulsa otra vez para navegar. Vol funciona normalmente.
+- Al llegar al final del audio, se cierra la captura. TCV+WAV conserva Sample
+  de 5 s. AVI sin audio no permite REC.
+- Durante Saving WAV no cambies de módulo, no saques la SD ni apagues.
+  Guardar un tramo lejano o largo puede tardar (lectura incremental de AVI);
+  el rendimiento simultáneo depende de la tarjeta y queda pendiente en hardware.
+  Si el módulo se fuerza a cerrar antes de terminar, se cancela el WAV incompleto.
+- Si ocurre un fallo, no borres proyectos; vuelve a instalar CE d111 (0.5).
+
+PRUEBA INICIAL RECOMENDADA:
+1. Utiliza el mismo AVI que ya funciona en Cinema 0.5.
+2. Reproduce, captura 10-15 s, termina y espera WAV saved.
+3. Comprueba en Samples/Cinema que la muestra se abre y su duración es correcta.
+4. Repite con otro tramo y verifica que se crean dos archivos diferentes.
+5. Comprueba pausa, stop, final de AVI y reproducción mientras guarda.
+
+ESTADO TÉCNICO:
+Pruebas nativas del extractor con AVI sintético existente de 0.5: rangos de
+6 s, desde posición intermedia y último sample; PCM idéntico al original;
+cabecera WAV válida, rangos inválidos y error de lectura rechazados.
+Parche aplicado a la copia de fuentes 0.5, respaldo y reaplicación rechazada.
+No se ha compilado/enlazado el firmware ARM completo ni probado en hardware.
